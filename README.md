@@ -1,19 +1,30 @@
 # Proxmox VE and Ceph Cluster
 
-## Technology scope
-Proxmox VE, Ceph, RBD.
+## Project overview
+Collaborative 2024–2025 internship project (TAHA–GOUMAIR).
 
-## Reference implementation workflow
-Validate node and network prerequisites, configure quorum and Ceph services, provision OSDs and replicated storage, and test recovery.
+Deploy distributed storage for a three-node virtualization cluster.
 
-## Documentation status
-This repository is being assembled as a technical portfolio. The workflow above is a reconstructed reference procedure, not a verified record of execution. Original project materials, software versions, configurations and test results remain to be verified.
+## Logical architecture
 
-## Validation criteria
-- Record environment prerequisites and versions.
-- Document configuration and architecture.
-- Capture functional test evidence and recovery procedures.
-- Record observed results and limitations.
+```mermaid
+flowchart LR
+  Node1 --> Ceph
+  Node2 --> Ceph
+  Node3 --> Ceph
+  Ceph --> Pool
+```
 
-## Security
-Exclude credentials, private keys, confidential infrastructure details and proprietary third-party material.
+*Reconstructed logical diagram based on the project report; not a physical network inventory.*
+
+## Implementation
+Three Proxmox nodes were clustered, Ceph installed, dedicated OSD disks added and a storage pool created. HA was configured for selected VMs.
+
+## Troubleshooting and limitations
+Duplicate hostnames prevented cluster creation; DNS/package issues affected Ceph installation; missing dedicated disks prevented OSD creation. The report describes manual HA remediation. Insecure package-manager flags mentioned in the report are not recommended or reproduced.
+
+## Results and project status
+Cluster and storage deployment are documented; no independently measured IOPS, recovery time or production SLA is available.
+
+## Source and attribution
+Internship report, sections 3.1–3.5, 3.8 and 4.2. This documentation summarizes original project work. Full reports, credentials and sensitive infrastructure identifiers are intentionally excluded.
