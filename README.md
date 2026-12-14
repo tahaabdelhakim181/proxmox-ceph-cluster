@@ -1,30 +1,41 @@
-# Proxmox VE and Ceph Cluster
+# Proxmox Ceph Cluster
 
-## Project overview
-Collaborative infrastructure migration project.
+**Technology stack:** Proxmox VE | Ceph | RBD
 
-Deploy distributed storage for a three-node virtualization cluster.
+Technical case study based on project documentation. Original enterprise files are not distributed.
 
-## Logical architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-  Node1 --> Ceph
-  Node2 --> Ceph
-  Node3 --> Ceph
-  Ceph --> Pool
+ A["Node 1"] --> D["Ceph cluster"]
+ B["Node 2"] --> D
+ C["Node 3"] --> D
+ D --> E["Storage pool"]
 ```
 
-*Reconstructed logical diagram based on the project report; not a physical network inventory.*
+## Implementation scope
+- Join three nodes to the Proxmox cluster.
+- Install Ceph on participating nodes.
+- Provision dedicated OSD disks.
+- Create a pool through Ceph > Pools > Create.
+- Integrate distributed storage with virtualization.
 
-## Implementation
-Three Proxmox nodes were clustered, Ceph installed, dedicated OSD disks added and a storage pool created. HA was configured for selected VMs.
+## Technical challenges
+- DNS and package availability affected Ceph installation; use trusted repositories and working DNS.
+- Missing OSD disks were resolved by adding dedicated disks.
 
-## Troubleshooting and limitations
-Duplicate hostnames prevented cluster creation; DNS/package issues affected Ceph installation; missing dedicated disks prevented OSD creation. The report describes manual HA remediation. Insecure package-manager flags mentioned in the report are not recommended or reproduced.
+## Results and limitations
+- OSD and pool creation documented.
+- Measured IOPS and recovery time unavailable.
 
-## Results and project status
-Cluster and storage deployment are documented; no independently measured IOPS, recovery time or production SLA is available.
+## Technical documentation
+- [docs/implementation.md](docs/implementation.md)
+- [docs/troubleshooting.md](docs/troubleshooting.md)
+- [docs/validation.md](docs/validation.md)
+- [docs/security.md](docs/security.md)
+- [examples/README.md](examples/README.md)
+- [architecture/README.md](architecture/README.md)
 
-## Documentation scope
-This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
+## Confidentiality
+No proprietary configurations, credentials, personal names or internal identifiers are published. Reference examples are not execution evidence.
