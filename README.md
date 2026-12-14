@@ -2,6 +2,8 @@
 
 **Technology stack:** Proxmox VE | Ceph | RBD
 
+![Proxmox VE](https://img.shields.io/badge/Proxmox%20VE-334155?style=flat-square) ![Ceph](https://img.shields.io/badge/Ceph-334155?style=flat-square) ![RBD](https://img.shields.io/badge/RBD-334155?style=flat-square)
+
 Technical case study based on project documentation. Original enterprise files are not distributed.
 
 ## Architecture
