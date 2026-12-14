@@ -1,7 +1,7 @@
 # Proxmox VE and Ceph Cluster
 
 ## Project overview
-Collaborative 2024–2025 internship project (TAHA–GOUMAIR).
+Collaborative infrastructure migration project.
 
 Deploy distributed storage for a three-node virtualization cluster.
 
@@ -26,5 +26,5 @@ Duplicate hostnames prevented cluster creation; DNS/package issues affected Ceph
 ## Results and project status
 Cluster and storage deployment are documented; no independently measured IOPS, recovery time or production SLA is available.
 
-## Source and attribution
-Internship report, sections 3.1–3.5, 3.8 and 4.2. This documentation summarizes original project work. Full reports, credentials and sensitive infrastructure identifiers are intentionally excluded.
+## Documentation scope
+This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
